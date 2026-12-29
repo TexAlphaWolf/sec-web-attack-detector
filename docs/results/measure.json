@@ -1,0 +1,25 @@
+{
+  "webids": "1.0.0",
+  "detection": {
+    "total": 10,
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "tn": 4,
+    "precision": 1.0,
+    "recall": 1.0,
+    "ok": true
+  },
+  "trap": {
+    "cases": 5,
+    "passed": 5,
+    "ok": true,
+    "detail": {
+      "encoded_traversal": true,
+      "double_encoded": true,
+      "case_insensitive": true,
+      "benign_union_word": true,
+      "scanner_ua": true
+    }
+  }
+}

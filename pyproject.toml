@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "webids"
+version = "1.0.0"
+description = "Detect web attacks in HTTP access logs: SQLi, XSS, path traversal, command injection, scanners."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Luca Tessitore" }]
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+measure = ["matplotlib>=3.8"]
+dev = [
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "types-PyYAML>=6.0",
+    "matplotlib>=3.8",
+]
+
+[project.scripts]
+webids = "webids.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/webids"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+addopts = "--cov=webids --cov-report=term-missing --cov-fail-under=90"
+testpaths = ["tests"]
